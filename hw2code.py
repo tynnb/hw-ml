@@ -34,7 +34,6 @@ def find_best_split(feature_vector, target_vector):
 
 
 def _best_index(scores):
-    # Считаем совпадающими оценки, различающиеся лишь округлением.
     return np.flatnonzero(np.isclose(scores, scores.max(), rtol=0, atol=1e-15))[0]
 
 
@@ -58,7 +57,6 @@ def _split_scores(feature_vector, target_vector, min_leaf=1):
     positives = np.cumsum(target[order] == 1)
     left_pos = positives[left_sizes - 1]
     right_pos = positives[-1] - left_pos
-    # H = 2 p (1 - p) для бинарной классификации.
     left_impurity = left_pos * ((left_sizes - left_pos) / left_sizes)
     right_impurity = right_pos * ((right_sizes - right_pos) / right_sizes)
     ginis = -2 * (left_impurity + right_impurity) / values.size
